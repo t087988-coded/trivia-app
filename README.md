@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Globe Trotter 🌍: Geography Trivia
 
-## Getting Started
+A five-question geography trivia game built with Next.js, React, TypeScript and Tailwind CSS.
 
-First, run the development server:
+- 5 local geography questions, 4 answers each
+- Instant right/wrong feedback with a fun fact
+- Score always visible, progress trail across the top
+- Final score with a rank and a **Play again** button
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it is |
+| --- | --- |
+| `data/questions.ts` | The local question data and its `Question` type |
+| `components/TriviaGame.tsx` | Game state: current question, answers, score |
+| `components/QuestionCard.tsx` | One question with its four answers |
+| `components/AnswerButton.tsx` | A single answer, styled for idle/correct/wrong |
+| `components/FeedbackBanner.tsx` | Right/wrong message, fun fact and Next button |
+| `components/ScoreBoard.tsx` | The always-visible score pill |
+| `components/ProgressTrail.tsx` | The five-stop progress trail |
+| `components/ResultScreen.tsx` | Final score, rank and Play again |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To change the questions, edit `data/questions.ts`.
