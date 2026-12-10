@@ -11,6 +11,7 @@ type LoadState =
   | { phase: "loading" }
   | { phase: "waiting"; secondsLeft: number }
   | { phase: "error" }
+  | { phase: "empty" }
   | { phase: "ready"; pool: Question[]; round: Question[]; source: QuestionSource };
 
 /** Open Trivia DB allows one request every 5 seconds. */
@@ -68,6 +69,10 @@ export default function QuestionLoader() {
       for (let retry = 0; ; retry++) {
         try {
           const live = await requestQuestions(signal);
+          if (live.length === 0) {
+            setState({ phase: "empty" });
+            return;
+          }
           const pool = [...geographyQuestions, ...live];
           setState({ phase: "ready", pool, round: pickRound(pool), source: "live" });
           return;
@@ -145,6 +150,30 @@ export default function QuestionLoader() {
           }
         >
           We couldn&apos;t get the questions. Check your internet connection, then try again.
+        </StatusCard>
+      </Shell>
+    );
+  }
+
+  if (state.phase === "empty") {
+    return (
+      <Shell>
+        <StatusCard
+          emoji="🏜️"
+          title="No questions came back"
+          actions={
+            <>
+              <button type="button" onClick={tryAgain} autoFocus className={`${buttonBase} bg-sun`}>
+                Try again 🔁
+              </button>
+              <button type="button" onClick={playSaved} className={`${buttonBase} bg-white`}>
+                Play saved questions
+              </button>
+            </>
+          }
+        >
+          The question server answered, but it had no questions for us this time. Try again, or play
+          the saved questions instead.
         </StatusCard>
       </Shell>
     );
