@@ -11,6 +11,12 @@ type QuestionCardProps = {
 
 const letters = ["A", "B", "C", "D"];
 
+const difficultyColors = {
+  easy: "bg-lime-200",
+  medium: "bg-amber-200",
+  hard: "bg-rose-200",
+};
+
 function stateFor(index: number, question: Question, selected: number | null): AnswerState {
   if (selected === null) return "idle";
   if (index === question.correctIndex) return "correct";
@@ -39,9 +45,18 @@ export default function QuestionCard({
         {question.emoji}
       </div>
 
-      <p className="font-display text-sm font-semibold uppercase tracking-widest text-ink/60">
-        Stop {number} of {total}
-      </p>
+      <div className="flex flex-wrap items-center gap-2 pr-14">
+        <p className="font-display text-sm font-semibold uppercase tracking-widest text-ink/60">
+          Stop {number} of {total}
+        </p>
+        {question.difficulty && (
+          <span
+            className={`rounded-full border-2 border-ink px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${difficultyColors[question.difficulty]}`}
+          >
+            {question.difficulty}
+          </span>
+        )}
+      </div>
       <h2 id={`q-${question.id}`} className="mt-2 pr-14 font-display text-2xl font-bold leading-tight sm:text-3xl">
         {question.prompt}
       </h2>
@@ -49,7 +64,7 @@ export default function QuestionCard({
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {question.answers.map((answer, i) => (
           <AnswerButton
-            key={answer}
+            key={i}
             letter={letters[i]}
             text={answer}
             colorIndex={i}

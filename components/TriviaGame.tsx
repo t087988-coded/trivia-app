@@ -1,19 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import type { Question } from "@/data/questions";
+import type { Question, QuestionSource } from "@/data/questions";
 import QuestionCard from "./QuestionCard";
 import FeedbackBanner from "./FeedbackBanner";
 import ScoreBoard from "./ScoreBoard";
 import ProgressTrail from "./ProgressTrail";
 import ResultScreen from "./ResultScreen";
+import { pickRound } from "@/lib/pickRound";
 
 type TriviaGameProps = {
-  questions: Question[];
-  category: string;
+  /** Every question the game can draw from. */
+  pool: Question[];
+  /** The first round, picked on the server so it matches on first render. */
+  initialRound: Question[];
+  /** Whether the pool came from the live API or the saved questions. */
+  source: QuestionSource;
 };
 
-export default function TriviaGame({ questions, category }: TriviaGameProps) {
+export default function TriviaGame({ pool, initialRound, source }: TriviaGameProps) {
+  const [questions, setQuestions] = useState(initialRound);
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [results, setResults] = useState<(boolean | null)[]>(() => questions.map(() => null));
@@ -40,9 +46,11 @@ export default function TriviaGame({ questions, category }: TriviaGameProps) {
   }
 
   function handlePlayAgain() {
+    const next = pickRound(pool);
+    setQuestions(next);
     setCurrent(0);
     setSelected(null);
-    setResults(questions.map(() => null));
+    setResults(next.map(() => null));
     setFinished(false);
   }
 
@@ -55,7 +63,9 @@ export default function TriviaGame({ questions, category }: TriviaGameProps) {
               Globe Trotter <span aria-hidden>🌍</span>
             </h1>
             <span className="mt-2 inline-block rounded-full border-2 border-ink bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider">
-              Category: {category}
+              {finished
+                ? `${pool.length} questions · ${source === "live" ? "live from Open Trivia DB" : "saved offline"}`
+                : `Category: ${question.category}`}
             </span>
           </div>
           <ScoreBoard score={score} total={total} />

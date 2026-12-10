@@ -1,15 +1,22 @@
 export type Question = {
   id: number;
   emoji: string;
+  category: string;
+  difficulty?: "easy" | "medium" | "hard";
   prompt: string;
   answers: [string, string, string, string];
   correctIndex: number;
-  fact: string;
+  /** Optional extra detail shown after answering. */
+  fact?: string;
 };
+
+/** Where a round's questions came from. */
+export type QuestionSource = "live" | "saved";
 
 export const geographyQuestions: Question[] = [
   {
     id: 1,
+    category: "Geography",
     emoji: "🦘",
     prompt: "What is the capital city of Australia?",
     answers: ["Sydney", "Canberra", "Melbourne", "Perth"],
@@ -18,6 +25,7 @@ export const geographyQuestions: Question[] = [
   },
   {
     id: 2,
+    category: "Geography",
     emoji: "🌊",
     prompt: "Which is the largest ocean on Earth?",
     answers: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
@@ -26,6 +34,7 @@ export const geographyQuestions: Question[] = [
   },
   {
     id: 3,
+    category: "Geography",
     emoji: "🏰",
     prompt: "What is the smallest country in the world?",
     answers: ["Monaco", "San Marino", "Vatican City", "Liechtenstein"],
@@ -34,6 +43,7 @@ export const geographyQuestions: Question[] = [
   },
   {
     id: 4,
+    category: "Geography",
     emoji: "🏔️",
     prompt: "Mount Everest sits on the border of Nepal and which other country?",
     answers: ["India", "Bhutan", "China", "Pakistan"],
@@ -42,6 +52,7 @@ export const geographyQuestions: Question[] = [
   },
   {
     id: 5,
+    category: "Geography",
     emoji: "🌍",
     prompt: "Which continent has the most countries?",
     answers: ["Africa", "Asia", "Europe", "South America"],

@@ -1,7 +1,7 @@
 type FeedbackBannerProps = {
   correct: boolean;
   correctAnswer: string;
-  fact: string;
+  fact?: string;
   isLast: boolean;
   onNext: () => void;
 };
@@ -17,7 +17,7 @@ export default function FeedbackBanner({
   onNext,
 }: FeedbackBannerProps) {
   const pool = correct ? cheers : oops;
-  const headline = pool[fact.length % pool.length];
+  const headline = pool[correctAnswer.length % pool.length];
 
   return (
     <div
@@ -39,9 +39,11 @@ export default function FeedbackBanner({
               The answer was <span className="underline decoration-wavy decoration-2">{correctAnswer}</span>.
             </p>
           )}
-          <p className="mt-2 text-ink/80">
-            <span className="font-bold">Fun fact:</span> {fact}
-          </p>
+          {fact && (
+            <p className="mt-2 text-ink/80">
+              <span className="font-bold">Fun fact:</span> {fact}
+            </p>
+          )}
         </div>
       </div>
       <button
