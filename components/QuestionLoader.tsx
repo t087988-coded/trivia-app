@@ -48,7 +48,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-5">
       <h1 className="font-display text-3xl font-bold leading-none sm:text-4xl">
-        Globe Trotter <span aria-hidden>🌍</span>
+        Trivia Game <span aria-hidden>🌍</span>
       </h1>
       {children}
     </div>

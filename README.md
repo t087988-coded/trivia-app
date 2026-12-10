@@ -1,4 +1,4 @@
-# Globe Trotter 🌍: Geography Trivia
+# Trivia Game 🌍: Geography Trivia
 
 A five-question geography trivia game built with Next.js, React, TypeScript and Tailwind CSS.
 

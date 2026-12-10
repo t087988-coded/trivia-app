@@ -60,7 +60,7 @@ export default function TriviaGame({ pool, initialRound, source }: TriviaGamePro
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-3xl font-bold leading-none sm:text-4xl">
-              Globe Trotter <span aria-hidden>🌍</span>
+              Trivia Game <span aria-hidden>🌍</span>
             </h1>
             <span className="mt-2 inline-block rounded-full border-2 border-ink bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider">
               {finished

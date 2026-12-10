@@ -13,7 +13,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Globe Trotter · Geography Trivia",
+  title: "Trivia Game · Geography",
   description: "Five geography questions. How far can you travel?",
 };
 
