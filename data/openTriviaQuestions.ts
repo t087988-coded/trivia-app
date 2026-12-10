@@ -1,6 +1,6 @@
 // Geography questions from Open Trivia DB (https://opentdb.com), licensed CC BY-SA 4.0.
 // Fetched with https://opentdb.com/api.php?amount=50&category=22&type=multiple and stored
-// locally as the offline fallback. One duplicate of a hand-written question was removed.
+// locally as the offline fallback. One duplicate of a hand-written question was swapped for a new one.
 import type { Question } from "./questions";
 
 export const openTriviaQuestions: Question[] = [
@@ -689,5 +689,19 @@ export const openTriviaQuestions: Question[] = [
       "Dead Sea"
     ],
     "correctIndex": 3
+  },
+  {
+    "id": 150,
+    "emoji": "🏙️",
+    "category": "Geography",
+    "difficulty": "medium",
+    "prompt": "Which of the following is not a megadiverse country - one that harbors a high number of the earth's endemic species?",
+    "answers": [
+      "Peru",
+      "Mexico",
+      "Thailand",
+      "South Africa"
+    ],
+    "correctIndex": 2
   }
 ];
